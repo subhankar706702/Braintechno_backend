@@ -17,6 +17,10 @@ export interface ITemplate {
   businessId?: Types.ObjectId | null;
 
   name: string;
+  /** Website layout: legacy and new records default to single page. */
+  pageType?: 'single' | 'multi';
+  /** Independent editable designs for multi-page templates. */
+  pages?: Array<{ pageId: string; name: string; icon: string; order: number; design: unknown; html?: string; hidden?: boolean; locked?: boolean; isHome?: boolean }>;
   description?: string;
 
   design: unknown;

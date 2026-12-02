@@ -39,6 +39,18 @@ const schema =
         trim: true
       },
 
+      pageType: {
+        type: String,
+        enum: ['single', 'multi'],
+        default: 'single',
+        index: true
+      },
+
+      pages: {
+        type: [Schema.Types.Mixed],
+        default: []
+      },
+
       description: {
         type: String,
         default: ''

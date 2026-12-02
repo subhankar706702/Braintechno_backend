@@ -599,6 +599,9 @@ router.post(
               'Untitled Template'
             ).trim(),
 
+          pageType: req.body?.pageType === 'multi' ? 'multi' : 'single',
+          pages: Array.isArray(req.body?.pages) ? req.body.pages : [],
+
           description:
             String(
               req.body
@@ -851,6 +854,9 @@ router.put(
               ?.description ||
             ''
           ),
+
+        pageType: req.body?.pageType === 'multi' ? 'multi' : req.body?.pageType === 'single' ? 'single' : (existing.pageType || 'single'),
+        pages: Array.isArray(req.body?.pages) ? req.body.pages : (existing.pages || []),
 
         design:
           normalizeLegacyDesign(

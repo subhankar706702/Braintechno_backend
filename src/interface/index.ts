@@ -7,3 +7,4 @@ export * from './page.interface';
 export * from './template.interface';
 export * from './user.interface';
 export * from './schema.interface';
+export * from './website.interface';
